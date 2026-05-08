@@ -1,0 +1,101 @@
+{
+  "folders": [
+    { "name": "🧬 QuantaHealth (Root)", "path": "." },
+    { "name": "⚡ Backend (FastAPI)", "path": "backend" },
+    { "name": "🎨 Frontend (React)", "path": "frontend" },
+    { "name": "📓 Notebooks", "path": "notebooks" }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder:⚡ Backend (FastAPI)}/.venv/bin/python",
+    "python.formatting.provider": "black",
+    "python.linting.enabled": true,
+    "python.linting.pylintEnabled": false,
+    "python.linting.flake8Enabled": true,
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "[javascript][javascriptreact][typescript][typescriptreact]": {
+      "editor.tabSize": 2,
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[python]": {
+      "editor.defaultFormatter": "ms-python.black-formatter"
+    },
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.pytest_cache": true,
+      "**/node_modules": true,
+      "**/.venv": true,
+      "**/dist": true
+    },
+    "emmet.includeLanguages": { "javascript": "javascriptreact" },
+    "tailwindCSS.includeLanguages": { "javascript": "javascript", "html": "HTML" },
+    "terminal.integrated.env.linux": {
+      "PYTHONPATH": "${workspaceFolder:⚡ Backend (FastAPI)}"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.black-formatter",
+      "ms-python.vscode-pylance",
+      "ms-toolsai.jupyter",
+      "esbenp.prettier-vscode",
+      "bradlc.vscode-tailwindcss",
+      "dbaeumer.vscode-eslint",
+      "humao.rest-client",
+      "mtxr.sqltools",
+      "eamodio.gitlens"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "🚀 FastAPI Backend",
+        "type": "python",
+        "request": "launch",
+        "module": "uvicorn",
+        "args": ["api.main:app", "--reload", "--port", "8000"],
+        "cwd": "${workspaceFolder:⚡ Backend (FastAPI)}",
+        "env": { "PYTHONPATH": "${workspaceFolder:⚡ Backend (FastAPI)}" }
+      },
+      {
+        "name": "🎨 Frontend Dev",
+        "type": "node",
+        "request": "launch",
+        "runtimeExecutable": "npm",
+        "runtimeArgs": ["run", "dev"],
+        "cwd": "${workspaceFolder:🎨 Frontend (React)}"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "🧠 Train All Models",
+        "type": "shell",
+        "command": "cd backend && .venv/bin/python -m ml.training.train_all",
+        "group": "build",
+        "presentation": { "reveal": "always", "panel": "shared" }
+      },
+      {
+        "label": "⚡ Start Backend",
+        "type": "shell",
+        "command": "cd backend && .venv/bin/uvicorn api.main:app --reload --port 8000",
+        "group": "test"
+      },
+      {
+        "label": "🎨 Start Frontend",
+        "type": "shell",
+        "command": "cd frontend && npm run dev",
+        "group": "test"
+      },
+      {
+        "label": "🚀 Start Full Stack",
+        "dependsOn": ["⚡ Start Backend", "🎨 Start Frontend"],
+        "group": { "kind": "build", "isDefault": true }
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Env
+.env
+*.env
+
+# Models (large binary files — generate with train_all.py)
+backend/ml/saved_models/*.pkl
+backend/ml/saved_models/*.pt
+backend/ml/saved_models/*.h5
+
+# Database
+backend/db/*.db
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/extensions.json

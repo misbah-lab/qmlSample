@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: linear-gradient(135deg, #f0eeff 0%, #e8e4ff 40%, #f5f0ff 100%);
+    min-height: 100vh;
+    color: #1e1b4b;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(108,99,255,0.08);
+  }
+  .disease-card {
+    background: rgba(255,255,255,0.85);
+    border: 1.5px solid rgba(255,255,255,0.95);
+    border-radius: 18px;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    box-shadow: 0 2px 16px rgba(108,99,255,0.07);
+  }
+  .disease-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(108,99,255,0.18);
+    border-color: rgba(108,99,255,0.3);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #6c63ff, #8b5cf6);
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(108,99,255,0.35);
+    font-size: 0.875rem;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(108,99,255,0.45); }
+  .btn-primary:disabled { opacity: 0.6; transform: none; cursor: not-allowed; }
+  .input-field {
+    width: 100%;
+    background: rgba(255,255,255,0.8);
+    border: 1.5px solid rgba(108,99,255,0.2);
+    border-radius: 12px;
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
+    color: #1e1b4b;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .input-field:focus { border-color: #6c63ff; box-shadow: 0 0 0 3px rgba(108,99,255,0.12); }
+  .input-field::placeholder { color: #a8a0d0; }
+  .label { font-size: 0.72rem; font-weight: 600; color: #6c63ff; margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.04em; display: block; }
+  .risk-low      { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+  .risk-moderate { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+  .risk-high     { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+}
